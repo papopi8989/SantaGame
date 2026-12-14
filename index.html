@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>あなたはサンタを信じますか？</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: sans-serif;
+      background: #f5f0e8;
+      overflow: hidden;
+    }
+
+    /* 最初の画面 */
+    #opening {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #start {
+      margin-top: 30px;
+      padding: 18px 30px;
+      font-size: 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #9b2020;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ゲーム画面 */
+    #game {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    typebot-standard {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 最初の画面 -->
+  <div id="opening">
+    <h2>不明なログインから連絡が来ています</h2>
+
+    <p>受信する場合は、以下をクリックしてください。</p>
+
+    <button id="start">チャットを開始する</button>
+  </div>
+
+  <!-- BGM -->
+  <audio id="bgm" loop>
+    <source src="bgm1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Typebot画面 -->
+  <div id="game">
+    <typebot-standard></typebot-standard>
+  </div>
+
+  <!-- Typebot公式ライブラリ -->
+  <script type="module">
+    import Typebot from
+      "https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js";
+
+    const start = document.getElementById("start");
+    const opening = document.getElementById("opening");
+    const game = document.getElementById("game");
+    const bgm = document.getElementById("bgm");
+
+    let started = false;
+
+    start.addEventListener("click", async () => {
+
+      if (started) return;
+      started = true;
+
+      // 最初の画面を完全に消す
+      opening.style.display = "none";
+
+      // チャット画面を表示
+      game.style.display = "block";
+
+      // Typebotを読み込む
+      Typebot.initStandard({
+        typebot: "paku89"
+      });
+
+      // BGMを再生
+      try {
+        await bgm.play();
+      } catch (error) {
+        console.log("BGMを再生できませんでした", error);
+      }
+
+    });
+  </script>
+
+</body>
+</html>
