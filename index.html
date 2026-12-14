@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>あなたはサンタを信じますか？</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: sans-serif;
+      text-align: center;
+      background: #f5f0e8;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #opening {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    #start {
+      margin: 30px auto;
+      padding: 18px 30px;
+      font-size: 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #9b2020;
+      color: white;
+      cursor: pointer;
+    }
+
+    #game {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ゲーム開始前の画面 -->
+  <div id="opening">
+    <h2>不明なログインから連絡が来ています</h2>
+    <p>受信する場合は、以下をクリックしてください。</p>
+
+    <button id="start">チャットを開始する</button>
+  </div>
+
+  <!-- BGM -->
+  <audio id="bgm" loop>
+    <source src="bgm1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ゲーム画面 -->
+  <div id="game">
+    <iframe
+      id="bot"
+      title="サンタクロースとのチャット">
+    </iframe>
+  </div>
+
+  <script>
+    const start = document.getElementById("start");
+    const bgm = document.getElementById("bgm");
+    const game = document.getElementById("game");
+    const bot = document.getElementById("bot");
+    const opening = document.getElementById("opening");
+
+    start.addEventListener("click", () => {
+
+      // 最初の画面を消す
+      opening.style.display = "none";
+
+      // ゲーム画面を表示
+      game.style.display = "block";
+
+      // Typebotを読み込む
+      bot.src = "https://typebot.co/paku89";
+
+      // BGMを再生
+      bgm.play().catch(error => {
+        console.log("BGMを再生できませんでした", error);
+        alert("チャットは開始できますが、BGMを再生できませんでした。");
+      });
+
+    });
+  </script>
+
+</body>
+</html>
